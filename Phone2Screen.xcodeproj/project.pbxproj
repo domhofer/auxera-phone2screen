@@ -1,0 +1,421 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		08DDD617F72E24A59D614DF9 /* AssistiveTouchGuideService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 07CA73A6205A4B26165A2FF5 /* AssistiveTouchGuideService.swift */; };
+		0A679B1CB86494C90751D1CE /* ConnectionStatus.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A146EB55DF9ADD5C4A7EED7 /* ConnectionStatus.swift */; };
+		1AB4E824659AF32069A9F268 /* IPhoneFrameView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D04058F2436D8A2CC2CA2EDE /* IPhoneFrameView.swift */; };
+		32CCF76750DB175CF040BAAC /* PairDeviceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5ADA54EE06696271001CD9E /* PairDeviceView.swift */; };
+		431D73EF4C9C686AA2C05C5F /* WelcomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE07D32C8DA01E551D926C82 /* WelcomeView.swift */; };
+		564156AA2655694718F5B33D /* MirrorScreenView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7FC72629AB8E4BE3B3DBA34F /* MirrorScreenView.swift */; };
+		584709803F389735764A410E /* BluetoothKeyboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A85C0AF93CC2F6A2C4FF99E /* BluetoothKeyboardView.swift */; };
+		5DE8E863E42EA3ADD0CA6E8D /* AirPlaySetupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24B768C8A9ED09A64AAAA551 /* AirPlaySetupView.swift */; };
+		674DACE05C0E9459D1F17EF8 /* Phone2ScreenApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3A48B6441084C78EC8C8D9D /* Phone2ScreenApp.swift */; };
+		713E9DFF6EA4456E81F9E994 /* StatusToolbarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 55C204FC59B755BBF7C906F7 /* StatusToolbarView.swift */; };
+		8847042DF78260C6CFB26B35 /* SetupStep.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37A3F8C809820837FD358468 /* SetupStep.swift */; };
+		8C27E790EF32E75F8D194C86 /* AirPlayStatusService.swift in Sources */ = {isa = PBXBuildFile; fileRef = E8DB1334626BE6AF083C9C5C /* AirPlayStatusService.swift */; };
+		9AEDB57155BDCACB53058A50 /* InputMappingService.swift in Sources */ = {isa = PBXBuildFile; fileRef = D41E49E6017A446AB24A8EF7 /* InputMappingService.swift */; };
+		A1A89905F395192B72019753 /* BluetoothHIDService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7FC0500F6B20F33AFC99AE82 /* BluetoothHIDService.swift */; };
+		ABF12F77B0C1062EE80FF828 /* DeviceInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = BAAA2B7A242AE8542672F5C1 /* DeviceInfo.swift */; };
+		AC1791E351DBEFCB721CCC1B /* AssistiveTouchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F23ED822EADF979B0DB9ABA /* AssistiveTouchView.swift */; };
+		ACD9E61526E2050D1213B8F2 /* OnboardingViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3CDF7F2799E019437C122C61 /* OnboardingViewModel.swift */; };
+		B0E556491CED2876308C316C /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 844A19DA71EB65A0A5B5C382 /* RootView.swift */; };
+		BF5D426CD7ABDC476CFADECB /* MirrorViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3822D4D5ADD3002B1F89DC93 /* MirrorViewModel.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		07CA73A6205A4B26165A2FF5 /* AssistiveTouchGuideService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AssistiveTouchGuideService.swift; sourceTree = "<group>"; };
+		1A146EB55DF9ADD5C4A7EED7 /* ConnectionStatus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConnectionStatus.swift; sourceTree = "<group>"; };
+		1A85C0AF93CC2F6A2C4FF99E /* BluetoothKeyboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BluetoothKeyboardView.swift; sourceTree = "<group>"; };
+		24B768C8A9ED09A64AAAA551 /* AirPlaySetupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AirPlaySetupView.swift; sourceTree = "<group>"; };
+		37A3F8C809820837FD358468 /* SetupStep.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetupStep.swift; sourceTree = "<group>"; };
+		3822D4D5ADD3002B1F89DC93 /* MirrorViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MirrorViewModel.swift; sourceTree = "<group>"; };
+		3CDF7F2799E019437C122C61 /* OnboardingViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingViewModel.swift; sourceTree = "<group>"; };
+		55C204FC59B755BBF7C906F7 /* StatusToolbarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusToolbarView.swift; sourceTree = "<group>"; };
+		63880F7C60FFD7D4BC4F3E8C /* Phone2Screen.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Phone2Screen.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		7FC0500F6B20F33AFC99AE82 /* BluetoothHIDService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BluetoothHIDService.swift; sourceTree = "<group>"; };
+		7FC72629AB8E4BE3B3DBA34F /* MirrorScreenView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MirrorScreenView.swift; sourceTree = "<group>"; };
+		844A19DA71EB65A0A5B5C382 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		8F23ED822EADF979B0DB9ABA /* AssistiveTouchView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AssistiveTouchView.swift; sourceTree = "<group>"; };
+		A5ADA54EE06696271001CD9E /* PairDeviceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PairDeviceView.swift; sourceTree = "<group>"; };
+		BAAA2B7A242AE8542672F5C1 /* DeviceInfo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceInfo.swift; sourceTree = "<group>"; };
+		D04058F2436D8A2CC2CA2EDE /* IPhoneFrameView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IPhoneFrameView.swift; sourceTree = "<group>"; };
+		D41E49E6017A446AB24A8EF7 /* InputMappingService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InputMappingService.swift; sourceTree = "<group>"; };
+		DE07D32C8DA01E551D926C82 /* WelcomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WelcomeView.swift; sourceTree = "<group>"; };
+		E8DB1334626BE6AF083C9C5C /* AirPlayStatusService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AirPlayStatusService.swift; sourceTree = "<group>"; };
+		F3A48B6441084C78EC8C8D9D /* Phone2ScreenApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Phone2ScreenApp.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		393F6975284D61CCA8B578CA /* Onboarding */ = {
+			isa = PBXGroup;
+			children = (
+				24B768C8A9ED09A64AAAA551 /* AirPlaySetupView.swift */,
+				8F23ED822EADF979B0DB9ABA /* AssistiveTouchView.swift */,
+				1A85C0AF93CC2F6A2C4FF99E /* BluetoothKeyboardView.swift */,
+				A5ADA54EE06696271001CD9E /* PairDeviceView.swift */,
+				DE07D32C8DA01E551D926C82 /* WelcomeView.swift */,
+			);
+			path = Onboarding;
+			sourceTree = "<group>";
+		};
+		5131580F36F89B72F8A291EB /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				1A146EB55DF9ADD5C4A7EED7 /* ConnectionStatus.swift */,
+				BAAA2B7A242AE8542672F5C1 /* DeviceInfo.swift */,
+				37A3F8C809820837FD358468 /* SetupStep.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		51D0EBC3F061E2FEE889493B /* Mirror */ = {
+			isa = PBXGroup;
+			children = (
+				D04058F2436D8A2CC2CA2EDE /* IPhoneFrameView.swift */,
+				7FC72629AB8E4BE3B3DBA34F /* MirrorScreenView.swift */,
+				55C204FC59B755BBF7C906F7 /* StatusToolbarView.swift */,
+			);
+			path = Mirror;
+			sourceTree = "<group>";
+		};
+		7E7141266BE4A60CC62A1BCF /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				E8DB1334626BE6AF083C9C5C /* AirPlayStatusService.swift */,
+				07CA73A6205A4B26165A2FF5 /* AssistiveTouchGuideService.swift */,
+				7FC0500F6B20F33AFC99AE82 /* BluetoothHIDService.swift */,
+				D41E49E6017A446AB24A8EF7 /* InputMappingService.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		92C56796A5F2E58E51FBDAAE /* App */ = {
+			isa = PBXGroup;
+			children = (
+				F3A48B6441084C78EC8C8D9D /* Phone2ScreenApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		B736104B9D3A11B677B01435 = {
+			isa = PBXGroup;
+			children = (
+				92C56796A5F2E58E51FBDAAE /* App */,
+				5131580F36F89B72F8A291EB /* Models */,
+				7E7141266BE4A60CC62A1BCF /* Services */,
+				B7A59D50734E3D1A080B68D2 /* ViewModels */,
+				E2459536D4E2C06EA8FE4D70 /* Views */,
+				C48240EC9F41759C588F3F9E /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		B7A59D50734E3D1A080B68D2 /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				3822D4D5ADD3002B1F89DC93 /* MirrorViewModel.swift */,
+				3CDF7F2799E019437C122C61 /* OnboardingViewModel.swift */,
+			);
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
+		C48240EC9F41759C588F3F9E /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				63880F7C60FFD7D4BC4F3E8C /* Phone2Screen.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		E2459536D4E2C06EA8FE4D70 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				844A19DA71EB65A0A5B5C382 /* RootView.swift */,
+				51D0EBC3F061E2FEE889493B /* Mirror */,
+				393F6975284D61CCA8B578CA /* Onboarding */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		6B70A1D37F64B6E97193F30B /* Phone2Screen */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 71293B227DF7EB009DE8C5C1 /* Build configuration list for PBXNativeTarget "Phone2Screen" */;
+			buildPhases = (
+				8E89174B9E11AE6CC4EF038A /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Phone2Screen;
+			packageProductDependencies = (
+			);
+			productName = Phone2Screen;
+			productReference = 63880F7C60FFD7D4BC4F3E8C /* Phone2Screen.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		48BE4AF3AC57E187F30E5A5C /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					6B70A1D37F64B6E97193F30B = {
+						ProvisioningStyle = Manual;
+					};
+				};
+			};
+			buildConfigurationList = A4FDD472F4DDE682F9A0F6C5 /* Build configuration list for PBXProject "Phone2Screen" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = B736104B9D3A11B677B01435;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = C48240EC9F41759C588F3F9E /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				6B70A1D37F64B6E97193F30B /* Phone2Screen */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		8E89174B9E11AE6CC4EF038A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5DE8E863E42EA3ADD0CA6E8D /* AirPlaySetupView.swift in Sources */,
+				8C27E790EF32E75F8D194C86 /* AirPlayStatusService.swift in Sources */,
+				08DDD617F72E24A59D614DF9 /* AssistiveTouchGuideService.swift in Sources */,
+				AC1791E351DBEFCB721CCC1B /* AssistiveTouchView.swift in Sources */,
+				A1A89905F395192B72019753 /* BluetoothHIDService.swift in Sources */,
+				584709803F389735764A410E /* BluetoothKeyboardView.swift in Sources */,
+				0A679B1CB86494C90751D1CE /* ConnectionStatus.swift in Sources */,
+				ABF12F77B0C1062EE80FF828 /* DeviceInfo.swift in Sources */,
+				1AB4E824659AF32069A9F268 /* IPhoneFrameView.swift in Sources */,
+				9AEDB57155BDCACB53058A50 /* InputMappingService.swift in Sources */,
+				564156AA2655694718F5B33D /* MirrorScreenView.swift in Sources */,
+				BF5D426CD7ABDC476CFADECB /* MirrorViewModel.swift in Sources */,
+				ACD9E61526E2050D1213B8F2 /* OnboardingViewModel.swift in Sources */,
+				32CCF76750DB175CF040BAAC /* PairDeviceView.swift in Sources */,
+				674DACE05C0E9459D1F17EF8 /* Phone2ScreenApp.swift in Sources */,
+				B0E556491CED2876308C316C /* RootView.swift in Sources */,
+				8847042DF78260C6CFB26B35 /* SetupStep.swift in Sources */,
+				713E9DFF6EA4456E81F9E994 /* StatusToolbarView.swift in Sources */,
+				431D73EF4C9C686AA2C05C5F /* WelcomeView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		070C5D011FD3E98DF37F445F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGNING_ALLOWED = NO;
+				CODE_SIGNING_REQUIRED = NO;
+				CODE_SIGN_STYLE = Manual;
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Phone2Screen;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.developer-tools";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright (c) 2026 Auxera";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				PRODUCT_BUNDLE_IDENTIFIER = ai.auxera.phone2screen;
+				PRODUCT_NAME = Phone2Screen;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		7210AFC6A6B822924876530E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		C08DF3CA1163E13116F7FB2B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGNING_ALLOWED = NO;
+				CODE_SIGNING_REQUIRED = NO;
+				CODE_SIGN_STYLE = Manual;
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Phone2Screen;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.developer-tools";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright (c) 2026 Auxera";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				PRODUCT_BUNDLE_IDENTIFIER = ai.auxera.phone2screen;
+				PRODUCT_NAME = Phone2Screen;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		E89B298CE975FBA1E0C28328 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		71293B227DF7EB009DE8C5C1 /* Build configuration list for PBXNativeTarget "Phone2Screen" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				070C5D011FD3E98DF37F445F /* Debug */,
+				C08DF3CA1163E13116F7FB2B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		A4FDD472F4DDE682F9A0F6C5 /* Build configuration list for PBXProject "Phone2Screen" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E89B298CE975FBA1E0C28328 /* Debug */,
+				7210AFC6A6B822924876530E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 48BE4AF3AC57E187F30E5A5C /* Project object */;
+}

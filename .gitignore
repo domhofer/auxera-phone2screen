@@ -1,0 +1,26 @@
+# macOS
+.DS_Store
+Icon?
+._*
+
+# Xcode
+DerivedData/
+build/
+*.xcuserstate
+*.xcuserdatad/
+xcuserdata/
+*.moved-aside
+*.xccheckout
+*.xcscmblueprint
+
+# Swift Package Manager
+.build/
+.swiftpm/
+Package.resolved
+
+# Generated / local docs
+docs/
+
+# Misc
+*.swp
+*.tmp

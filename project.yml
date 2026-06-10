@@ -1,0 +1,35 @@
+name: Phone2Screen
+
+options:
+  bundleIdPrefix: ai.auxera
+  deploymentTarget:
+    macOS: "14.0"
+
+settings:
+  base:
+    MARKETING_VERSION: 0.1.0
+    CURRENT_PROJECT_VERSION: 1
+    SWIFT_VERSION: 6.0
+
+targets:
+  Phone2Screen:
+    type: application
+    platform: macOS
+    deploymentTarget: "14.0"
+    sources:
+      - path: App
+      - path: Models
+      - path: ViewModels
+      - path: Views
+      - path: Services
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: ai.auxera.phone2screen
+        PRODUCT_NAME: Phone2Screen
+        INFOPLIST_KEY_CFBundleDisplayName: Phone2Screen
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.developer-tools
+        INFOPLIST_KEY_NSHumanReadableCopyright: Copyright (c) 2026 Auxera
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGNING_ALLOWED: NO
+        CODE_SIGNING_REQUIRED: NO
+        CODE_SIGN_STYLE: Manual
