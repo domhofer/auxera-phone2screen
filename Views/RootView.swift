@@ -1,7 +1,9 @@
 import AppKit
+import Foundation
 import SwiftUI
 
 struct RootView: View {
+    @AppStorage("hasCompletedOnboarding") private var hasCompletedOnboarding = false
     @StateObject private var onboardingViewModel = OnboardingViewModel()
     @StateObject private var mirrorViewModel = MirrorViewModel()
 
@@ -9,7 +11,7 @@ struct RootView: View {
         ZStack {
             background
 
-            if onboardingViewModel.isCompleted {
+            if hasCompletedOnboarding {
                 MirrorScreenView(viewModel: mirrorViewModel)
                     .transition(.opacity.combined(with: .scale(scale: 0.99)))
             } else {
@@ -17,7 +19,7 @@ struct RootView: View {
                     .transition(.opacity.combined(with: .move(edge: .bottom)))
             }
         }
-        .animation(.easeInOut(duration: 0.2), value: onboardingViewModel.isCompleted)
+        .animation(.easeInOut(duration: 0.2), value: hasCompletedOnboarding)
     }
 
     private var background: some View {
@@ -34,69 +36,60 @@ struct RootView: View {
     }
 
     private var onboardingView: some View {
-        VStack(spacing: 24) {
-            VStack(spacing: 8) {
-                Text("Phone2Screen")
-                    .font(.largeTitle.weight(.semibold))
-                Text("A calm macOS shell for iPhone mirroring and control.")
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-            }
-            .multilineTextAlignment(.center)
-            .padding(.top, 12)
-
-            VStack(alignment: .leading, spacing: 0) {
-                currentStepView
-            }
-            .frame(maxWidth: 760)
-            .background(
-                RoundedRectangle(cornerRadius: 28, style: .continuous)
-                    .fill(.background)
-                    .shadow(color: .black.opacity(0.08), radius: 30, x: 0, y: 14)
-            )
-
-            footer
-        }
-        .padding(32)
-        .frame(maxWidth: 860)
+        currentStepView
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 
     @ViewBuilder
     private var currentStepView: some View {
         switch onboardingViewModel.currentStep {
         case .welcome:
-            WelcomeView()
-        case .pairDevice:
-            PairDeviceView(computerName: onboardingViewModel.localDevice.localizedName)
-        case .bluetoothKeyboard:
-            BluetoothKeyboardView()
-        case .assistiveTouch:
-            AssistiveTouchView()
-        case .airPlay:
-            AirPlaySetupView(computerName: onboardingViewModel.localDevice.localizedName)
+            WelcomeView(
+                onContinue: advanceOnboarding,
+                onGitHub: openGitHub
+            )
+        case .pairIPhone:
+            PairDeviceView(
+                computerName: onboardingViewModel.localDevice.localizedName,
+                pairingPhase: onboardingViewModel.bluetoothPairingPhase,
+                onPrepareBluetooth: {
+                    onboardingViewModel.prepareBluetoothTapped()
+                },
+                onBack: onboardingViewModel.goBack,
+                onContinue: {
+                    onboardingViewModel.markBluetoothPaired()
+                    advanceOnboarding()
+                }
+            )
+        case .useMacKeyboard:
+            BluetoothKeyboardView(
+                onBack: onboardingViewModel.goBack,
+                onContinue: advanceOnboarding
+            )
+        case .enablePointerControl:
+            AssistiveTouchView(
+                onBack: onboardingViewModel.goBack,
+                onContinue: advanceOnboarding
+            )
+        case .startScreenMirroring:
+            AirPlaySetupView(
+                targetName: onboardingViewModel.airPlayTargetName,
+                onBack: onboardingViewModel.goBack,
+                onContinue: advanceOnboarding
+            )
         }
     }
 
-    private var footer: some View {
-        HStack {
-            Button("Back") {
-                onboardingViewModel.goBack()
-            }
-            .buttonStyle(.bordered)
-            .disabled(!onboardingViewModel.canGoBack)
+    private func advanceOnboarding() {
+        onboardingViewModel.goForward()
 
-            Spacer()
-
-            Text("\(onboardingViewModel.stepIndex + 1) of \(onboardingViewModel.stepCount)")
-                .font(.callout)
-                .foregroundStyle(.secondary)
-
-            Button(onboardingViewModel.continueButtonTitle) {
-                onboardingViewModel.goForward()
-            }
-            .buttonStyle(.borderedProminent)
+        if onboardingViewModel.isCompleted {
+            hasCompletedOnboarding = true
         }
-        .controlSize(.large)
-        .frame(maxWidth: 760)
+    }
+
+    private func openGitHub() {
+        let url = URL(string: "https://github.com/auxera-ai/auxera-phone2screen")!
+        NSWorkspace.shared.open(url)
     }
 }

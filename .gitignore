@@ -20,6 +20,7 @@ Package.resolved
 
 # Generated / local docs
 docs/
+iOS/
 
 # Misc
 *.swp

@@ -2,37 +2,54 @@ import AppKit
 import SwiftUI
 
 struct AirPlaySetupView: View {
-    let computerName: String
+    let targetName: String
+    let onBack: () -> Void
+    let onContinue: () -> Void
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 24) {
-            Text("Start Screen Mirroring")
-                .font(.system(size: 28, weight: .semibold))
+        SetupWizardView(
+            stepIndex: 5,
+            stepCount: 5,
+            title: "Start Screen Mirroring",
+            subtitle: "Open Control Center on your iPhone and select \(targetName) to begin mirroring.",
+            isHeroTitle: false,
+            showsBack: true,
+            backTitle: "Back",
+            continueTitle: "Continue",
+            onBack: onBack,
+            onContinue: onContinue
+        ) {
+            VStack(alignment: .leading, spacing: 24) {
+                ControlCenterMockupView(targetName: targetName)
 
-            Text("Open Control Center on your iPhone, tap Screen Mirroring, and select this Mac.")
-                .font(.title3)
-                .foregroundStyle(.secondary)
+                VStack(alignment: .leading, spacing: 10) {
+                    instructionRow(number: "1", text: "Swipe down from the top-right corner.")
+                    instructionRow(number: "2", text: "Tap Screen Mirroring.")
+                    instructionRow(number: "3", text: "Select \(targetName).")
 
-            setupCard
+                    Text("If Phone2Screen does not appear, make sure both devices are on the same Wi-Fi network and Bluetooth is enabled.")
+                        .font(.callout)
+                        .foregroundStyle(.secondary)
+                        .padding(.top, 4)
+                }
+            }
         }
-        .padding(32)
     }
 
-    private var setupCard: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            Text("Target Mac")
-                .font(.headline)
-            Text(computerName)
-                .font(.title2.weight(.medium))
-            Text("Once AirPlay is available, the mirrored screen will appear in the main app view.")
+    private func instructionRow(number: String, text: String) -> some View {
+        HStack(alignment: .top, spacing: 12) {
+            Text(number)
+                .font(.caption.weight(.semibold))
+                .foregroundStyle(Color.accentColor)
+                .frame(width: 22, height: 22)
+                .background(
+                    Circle()
+                        .fill(Color.accentColor.opacity(0.12))
+                )
+
+            Text(text)
                 .font(.callout)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.primary)
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(20)
-        .background(
-            RoundedRectangle(cornerRadius: 20, style: .continuous)
-                .fill(Color(nsColor: .controlBackgroundColor))
-        )
     }
 }

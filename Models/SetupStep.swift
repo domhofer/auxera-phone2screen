@@ -2,10 +2,10 @@ import Foundation
 
 enum SetupStep: Int, CaseIterable, Identifiable {
     case welcome
-    case pairDevice
-    case bluetoothKeyboard
-    case assistiveTouch
-    case airPlay
+    case pairIPhone
+    case useMacKeyboard
+    case enablePointerControl
+    case startScreenMirroring
 
     var id: Int { rawValue }
 
@@ -13,28 +13,28 @@ enum SetupStep: Int, CaseIterable, Identifiable {
         switch self {
         case .welcome:
             return "Welcome"
-        case .pairDevice:
-            return "Pair Device"
-        case .bluetoothKeyboard:
-            return "Bluetooth Keyboard"
-        case .assistiveTouch:
-            return "AssistiveTouch Setup"
-        case .airPlay:
-            return "AirPlay Setup"
+        case .pairIPhone:
+            return "Pair iPhone"
+        case .useMacKeyboard:
+            return "Use your Mac Keyboard"
+        case .enablePointerControl:
+            return "Enable Pointer Control"
+        case .startScreenMirroring:
+            return "Start Screen Mirroring"
         }
     }
 
     var next: SetupStep? {
         switch self {
         case .welcome:
-            return .pairDevice
-        case .pairDevice:
-            return .bluetoothKeyboard
-        case .bluetoothKeyboard:
-            return .assistiveTouch
-        case .assistiveTouch:
-            return .airPlay
-        case .airPlay:
+            return .pairIPhone
+        case .pairIPhone:
+            return .useMacKeyboard
+        case .useMacKeyboard:
+            return .enablePointerControl
+        case .enablePointerControl:
+            return .startScreenMirroring
+        case .startScreenMirroring:
             return nil
         }
     }
@@ -43,18 +43,18 @@ enum SetupStep: Int, CaseIterable, Identifiable {
         switch self {
         case .welcome:
             return nil
-        case .pairDevice:
+        case .pairIPhone:
             return .welcome
-        case .bluetoothKeyboard:
-            return .pairDevice
-        case .assistiveTouch:
-            return .bluetoothKeyboard
-        case .airPlay:
-            return .assistiveTouch
+        case .useMacKeyboard:
+            return .pairIPhone
+        case .enablePointerControl:
+            return .useMacKeyboard
+        case .startScreenMirroring:
+            return .enablePointerControl
         }
     }
 
     var isLastStep: Bool {
-        self == .airPlay
+        self == .startScreenMirroring
     }
 }

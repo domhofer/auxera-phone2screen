@@ -1,7 +1,8 @@
+import Combine
 import Foundation
 
 @MainActor
-protocol AssistiveTouchGuideServicing: AnyObject {
+protocol AssistiveTouchGuideServicing: ObservableObject {
     var status: ConnectionStatus { get }
     func openGuide()
     func markSetupComplete()
@@ -9,11 +10,11 @@ protocol AssistiveTouchGuideServicing: AnyObject {
 
 @MainActor
 final class AssistiveTouchGuideService: AssistiveTouchGuideServicing {
-    private(set) var status: ConnectionStatus = .waiting
+    @Published private(set) var status: ConnectionStatus = .waiting
 
     func openGuide() {
         // TODO: Replace with a richer guide and state detection.
-        print("TODO: AssistiveTouch guide is not implemented yet.")
+        print("TODO: Open AssistiveTouch guide. Path: Settings → Accessibility → Touch → AssistiveTouch → On")
     }
 
     func markSetupComplete() {

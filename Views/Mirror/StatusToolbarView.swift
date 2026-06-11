@@ -1,35 +1,65 @@
+import AppKit
 import SwiftUI
 
 struct StatusToolbarView: View {
-    let bluetoothStatus: ConnectionStatus
-    let assistiveTouchStatus: ConnectionStatus
-    let airPlayStatus: ConnectionStatus
+    let title: String
+    let statusText: String
+    let statusColor: Color
 
     var body: some View {
-        HStack(spacing: 8) {
-            statusPill(title: "Bluetooth", status: bluetoothStatus)
-            statusPill(title: "AssistiveTouch", status: assistiveTouchStatus)
-            statusPill(title: "AirPlay", status: airPlayStatus)
+        HStack(spacing: 16) {
+            trafficLights
+
+            Spacer(minLength: 16)
+
+            Text(title)
+                .font(.headline)
+                .foregroundStyle(.primary)
+
+            Spacer(minLength: 16)
+
+            statusPill
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.horizontal, 16)
+        .padding(.vertical, 14)
+        .background(
+            RoundedRectangle(cornerRadius: 24, style: .continuous)
+                .fill(Color(nsColor: .controlBackgroundColor))
+                .overlay(
+                    RoundedRectangle(cornerRadius: 24, style: .continuous)
+                        .strokeBorder(Color.primary.opacity(0.06), lineWidth: 1)
+                )
+                .shadow(color: .black.opacity(0.06), radius: 18, x: 0, y: 8)
+        )
     }
 
-    private func statusPill(title: String, status: ConnectionStatus) -> some View {
-        HStack(spacing: 6) {
+    private var trafficLights: some View {
+        HStack(spacing: 8) {
             Circle()
-                .fill(status.tint)
-                .frame(width: 7, height: 7)
-            Text(title)
+                .fill(Color(red: 0.98, green: 0.37, blue: 0.33))
+                .frame(width: 11, height: 11)
+            Circle()
+                .fill(Color(red: 0.98, green: 0.75, blue: 0.18))
+                .frame(width: 11, height: 11)
+            Circle()
+                .fill(Color(red: 0.20, green: 0.84, blue: 0.38))
+                .frame(width: 11, height: 11)
+        }
+    }
+
+    private var statusPill: some View {
+        HStack(spacing: 8) {
+            Circle()
+                .fill(statusColor)
+                .frame(width: 8, height: 8)
+            Text(statusText)
                 .font(.caption.weight(.semibold))
-            Text(status.displayName)
-                .font(.caption2.weight(.medium))
-                .foregroundStyle(.secondary)
         }
         .padding(.horizontal, 12)
         .padding(.vertical, 8)
         .background(
             Capsule(style: .continuous)
-                .fill(status.backgroundTint)
+                .fill(statusColor.opacity(0.12))
         )
     }
 }

@@ -1,93 +1,136 @@
+import Combine
 import AppKit
+import CoreGraphics
 import Foundation
 
 @MainActor
 final class MirrorViewModel: ObservableObject {
     @Published private(set) var bluetoothStatus: ConnectionStatus = .waiting
     @Published private(set) var assistiveTouchStatus: ConnectionStatus = .waiting
-    @Published private(set) var airPlayStatus: ConnectionStatus = .waiting
+    @Published private(set) var receiverStatus: ConnectionStatus = .waiting
+    @Published private(set) var receiverAdvertisedName: String = ""
+    @Published private(set) var receiverDiagnostics: [String] = []
+    @Published private(set) var receiverLatestFrame: CGImage?
 
-    private let bluetoothService: BluetoothHIDServicing
-    private let airPlayStatusService: AirPlayStatusServicing
-    private let assistiveTouchGuideService: AssistiveTouchGuideServicing
+    private let screenProvider: any ScreenProvider
+    private let receiverService: ScreenMirroringReceiverService
+    private let bluetoothService: any BluetoothHIDServicing
+    private let assistiveTouchGuideService: any AssistiveTouchGuideServicing
     private let inputMappingService: InputMappingServicing
-
-    private var keyboardMonitor: Any?
+    private let keyboardForwardingService: any KeyboardForwardingServicing
 
     init(
-        bluetoothService: BluetoothHIDServicing = BluetoothHIDService(),
-        airPlayStatusService: AirPlayStatusServicing = AirPlayStatusService(),
-        assistiveTouchGuideService: AssistiveTouchGuideServicing = AssistiveTouchGuideService(),
-        inputMappingService: InputMappingServicing = InputMappingService()
+        screenProvider: any ScreenProvider = AirPlayInstructionService(),
+        receiverService: ScreenMirroringReceiverService = ScreenMirroringReceiverService(),
+        bluetoothService: any BluetoothHIDServicing = BluetoothHIDService(),
+        assistiveTouchGuideService: any AssistiveTouchGuideServicing = AssistiveTouchGuideService(),
+        inputMappingService: InputMappingServicing = InputMappingService(),
+        keyboardForwardingService: any KeyboardForwardingServicing = KeyboardForwardingService()
     ) {
+        self.screenProvider = screenProvider
+        self.receiverService = receiverService
         self.bluetoothService = bluetoothService
-        self.airPlayStatusService = airPlayStatusService
         self.assistiveTouchGuideService = assistiveTouchGuideService
         self.inputMappingService = inputMappingService
-        syncStatuses()
+        self.keyboardForwardingService = keyboardForwardingService
+
+        bindReceiverService()
+        refreshStatuses()
     }
 
     func onAppear() {
-        startKeyboardMonitoring()
-        syncStatuses()
+        Task { @MainActor in
+            await bluetoothService.prepareBluetooth()
+            do {
+                try await receiverService.startAdvertising()
+            } catch {
+                print("Receiver startup failed: \(error.localizedDescription)")
+            }
+            refreshStatuses()
+        }
     }
 
     func onDisappear() {
-        stopKeyboardMonitoring()
+        bluetoothService.stop()
+        receiverService.stopAdvertising()
+        refreshStatuses()
     }
 
     func reconnectTapped() {
-        // TODO: Reconnect should drive the real Bluetooth/AirPlay state machine.
-        print("TODO: Reconnect action is not implemented yet.")
         Task { @MainActor in
-            await airPlayStatusService.refreshStatus()
-            syncStatuses()
+            await bluetoothService.prepareBluetooth()
+            do {
+                try await receiverService.startAdvertising()
+            } catch {
+                print("Receiver restart failed: \(error.localizedDescription)")
+            }
+            refreshStatuses()
         }
     }
 
     func instructionsTapped() {
-        // TODO: Replace this with a guided setup/in-app help flow.
-        print("TODO: Open setup instructions is not implemented yet.")
+        let url = URL(string: "https://github.com/auxera-ai/auxera-phone2screen/blob/main/docs/receiver-research.md")!
+        NSWorkspace.shared.open(url)
         assistiveTouchGuideService.openGuide()
-        syncStatuses()
+        refreshStatuses()
     }
 
     func gitHubTapped() {
-        // TODO: Wire this to the project repository once the canonical URL is final.
-        print("TODO: Open GitHub is not implemented yet.")
+        let url = URL(string: "https://github.com/auxera-ai/auxera-phone2screen")!
+        NSWorkspace.shared.open(url)
     }
 
-    func handleTap(at location: CGPoint, in size: CGSize) {
-        inputMappingService.logTap(at: location, in: size)
+    func handleTap(at location: CGPoint, in frame: CGRect) {
+        inputMappingService.logTap(at: location, in: frame)
+        let normalized = inputMappingService.normalizedPoint(point: location, in: frame)
+        bluetoothService.sendMouseClick(location: normalized)
     }
 
-    func handleDrag(start: CGPoint, current: CGPoint, in size: CGSize) {
-        inputMappingService.logDrag(start: start, current: current, in: size)
+    func handleDragStart(at location: CGPoint, in frame: CGRect) {
+        inputMappingService.logDrag(start: location, current: location, in: frame)
+        let normalized = inputMappingService.normalizedPoint(point: location, in: frame)
+        bluetoothService.sendMouseMove(location: normalized)
     }
 
-    private func handleKeyPress(_ event: NSEvent) {
+    func handleDragUpdate(start: CGPoint, current: CGPoint, in frame: CGRect) {
+        inputMappingService.logDrag(start: start, current: current, in: frame)
+        let normalized = inputMappingService.normalizedPoint(point: current, in: frame)
+        bluetoothService.sendMouseMove(location: normalized)
+    }
+
+    func handleDragEnd(start: CGPoint, end: CGPoint, in frame: CGRect) {
+        inputMappingService.logDrag(start: start, current: end, in: frame)
+        let normalized = inputMappingService.normalizedPoint(point: end, in: frame)
+        bluetoothService.sendMouseClick(location: normalized)
+    }
+
+    func handleKeyEvent(_ event: NSEvent) {
         let keyDescription = inputMappingService.keyDescription(for: event)
+        keyboardForwardingService.forward(event: event)
+        bluetoothService.sendKey(keyDescription)
         inputMappingService.logKeyPress(keyDescription)
     }
 
-    private func startKeyboardMonitoring() {
-        guard keyboardMonitor == nil else { return }
-
-        keyboardMonitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { [weak self] event in
-            self?.handleKeyPress(event)
-            return event
-        }
+    func handleScroll(_ event: NSEvent) {
+        inputMappingService.logScroll(deltaX: event.scrollingDeltaX, deltaY: event.scrollingDeltaY)
     }
 
-    private func stopKeyboardMonitoring() {
-        guard let keyboardMonitor else { return }
-        NSEvent.removeMonitor(keyboardMonitor)
-        self.keyboardMonitor = nil
-    }
-
-    private func syncStatuses() {
+    private func refreshStatuses() {
         bluetoothStatus = bluetoothService.status
         assistiveTouchStatus = assistiveTouchGuideService.status
-        airPlayStatus = airPlayStatusService.status
+    }
+
+    private func bindReceiverService() {
+        receiverService.$status
+            .assign(to: &$receiverStatus)
+
+        receiverService.$advertisedName
+            .assign(to: &$receiverAdvertisedName)
+
+        receiverService.$diagnosticMessages
+            .assign(to: &$receiverDiagnostics)
+
+        receiverService.$latestFrame
+            .assign(to: &$receiverLatestFrame)
     }
 }

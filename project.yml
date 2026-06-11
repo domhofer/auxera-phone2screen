@@ -17,11 +17,36 @@ targets:
     platform: macOS
     deploymentTarget: "14.0"
     sources:
-      - path: App
-      - path: Models
-      - path: ViewModels
-      - path: Views
-      - path: Services
+      - path: App/Phone2ScreenApp.swift
+      - path: Models/ConnectionStatus.swift
+      - path: Models/DeviceInfo.swift
+      - path: Models/SetupStep.swift
+      - path: Services/AssistiveTouchGuideService.swift
+      - path: Services/BluetoothHIDService.swift
+      - path: Services/CoordinateMapper.swift
+      - path: Services/InputMappingService.swift
+      - path: Services/KeyboardForwardingService.swift
+      - path: Services/ScreenProvider.swift
+      - path: Services/ScreenMirroringReceiverService.swift
+      - path: ViewModels/MirrorViewModel.swift
+      - path: ViewModels/OnboardingViewModel.swift
+      - path: Views/Mirror/IPhoneFrameView.swift
+      - path: Views/Mirror/KeyboardEventCaptureView.swift
+      - path: Views/Mirror/MirrorScreenView.swift
+      - path: Views/Mirror/PlaceholderHomeScreenView.swift
+      - path: Views/Mirror/ControlCenterMockupView.swift
+      - path: Views/Mirror/SettingsPathMockupView.swift
+      - path: Views/Mirror/StatusToolbarView.swift
+      - path: Views/Onboarding/SetupFooterView.swift
+      - path: Views/Onboarding/SetupStepHeaderView.swift
+      - path: Views/Onboarding/SetupWizardView.swift
+      - path: Views/Onboarding/StatusChecklistView.swift
+      - path: Views/Onboarding/AirPlaySetupView.swift
+      - path: Views/Onboarding/AssistiveTouchView.swift
+      - path: Views/Onboarding/BluetoothKeyboardView.swift
+      - path: Views/Onboarding/PairDeviceView.swift
+      - path: Views/Onboarding/WelcomeView.swift
+      - path: Views/RootView.swift
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: ai.auxera.phone2screen
