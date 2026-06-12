@@ -16,12 +16,27 @@ targets:
     type: application
     platform: macOS
     deploymentTarget: "14.0"
+    preBuildScripts:
+      - name: Build vendored UxPlay receiver core
+        outputFiles:
+          - "$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/uxplay"
+          - "$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/run_gst_launch.sh"
+        script: |
+          "$SRCROOT/Scripts/build_uxplay.sh"
+    resources:
+      - path: Scripts/run_gst_launch.sh
     sources:
       - path: App/Phone2ScreenApp.swift
       - path: Models/ConnectionStatus.swift
       - path: Models/DeviceInfo.swift
       - path: Models/SetupStep.swift
       - path: Services/AssistiveTouchGuideService.swift
+      - path: Services/BLE/BLEHIDAuxiliaryServices.swift
+      - path: Services/BLE/BLEHIDConstants.swift
+      - path: Services/BLE/BLEHIDPairingLog.swift
+      - path: Services/BLE/BLEHIDPeripheral.swift
+      - path: Services/BLE/BLEHIDReportMap.swift
+      - path: Services/BLE/BLEPointerDriver.swift
       - path: Services/BluetoothHIDService.swift
       - path: Services/CoordinateMapper.swift
       - path: Services/InputMappingService.swift
@@ -31,7 +46,9 @@ targets:
       - path: ViewModels/MirrorViewModel.swift
       - path: ViewModels/OnboardingViewModel.swift
       - path: Views/Mirror/IPhoneFrameView.swift
+      - path: Views/Mirror/MirrorScreenCrop.swift
       - path: Views/Mirror/KeyboardEventCaptureView.swift
+      - path: Views/Mirror/MirrorMouseCaptureView.swift
       - path: Views/Mirror/MirrorScreenView.swift
       - path: Views/Mirror/PlaceholderHomeScreenView.swift
       - path: Views/Mirror/ControlCenterMockupView.swift
@@ -54,7 +71,8 @@ targets:
         INFOPLIST_KEY_CFBundleDisplayName: Phone2Screen
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.developer-tools
         INFOPLIST_KEY_NSHumanReadableCopyright: Copyright (c) 2026 Auxera
+        INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription: Phone2Screen advertises a Bluetooth mouse so your iPhone can receive pointer input through AssistiveTouch.
         GENERATE_INFOPLIST_FILE: YES
-        CODE_SIGNING_ALLOWED: NO
-        CODE_SIGNING_REQUIRED: NO
+        CODE_SIGNING_ALLOWED: YES
+        CODE_SIGN_IDENTITY: "-"
         CODE_SIGN_STYLE: Manual

@@ -37,6 +37,14 @@ struct MirrorScreenView: View {
                         StatusChecklistView(items: detailsItems)
 
                         diagnosticsCard
+
+                        if viewModel.bluetoothStatus == .connected,
+                           viewModel.assistiveTouchStatus != .connected {
+                            Button("Grey pointer visible on iPhone") {
+                                viewModel.confirmPointerDeviceConnected()
+                            }
+                            .buttonStyle(.borderedProminent)
+                        }
                     }
                     .transition(.opacity.combined(with: .move(edge: .top)))
                 }
@@ -57,6 +65,9 @@ struct MirrorScreenView: View {
                 },
                 onDragEnd: { start, end, frame in
                     viewModel.handleDragEnd(start: start, end: end, in: frame)
+                },
+                onMouseDelta: { deltaX, deltaY, frame in
+                    viewModel.handleMouseDelta(deltaX: deltaX, deltaY: deltaY, in: frame)
                 }
             )
             .frame(maxWidth: 440)
@@ -95,21 +106,18 @@ struct MirrorScreenView: View {
         .onAppear {
             viewModel.onAppear()
         }
-        .onDisappear {
-            viewModel.onDisappear()
-        }
     }
 
     private var detailsItems: [StatusChecklistItem] {
         [
             StatusChecklistItem(
-                title: "Bluetooth",
-                detail: viewModel.bluetoothStatus.displayName,
+                title: "Bluetooth (Mac HID)",
+                detail: viewModel.bluetoothPhaseDescription,
                 state: checklistState(for: viewModel.bluetoothStatus)
             ),
             StatusChecklistItem(
-                title: "AssistiveTouch",
-                detail: viewModel.assistiveTouchStatus.displayName,
+                title: "AssistiveTouch Pointer",
+                detail: viewModel.assistiveTouchPhaseDescription,
                 state: checklistState(for: viewModel.assistiveTouchStatus)
             ),
             StatusChecklistItem(
@@ -126,13 +134,13 @@ struct MirrorScreenView: View {
                 Text("Receiver Log")
                     .font(.callout.weight(.semibold))
                 Spacer()
-                Text("Bonjour + listener socket")
+                Text("UxPlay + ffmpeg")
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
 
             VStack(alignment: .leading, spacing: 6) {
-                ForEach(viewModel.receiverDiagnostics.suffix(8), id: \.self) { line in
+                ForEach(Array(viewModel.receiverDiagnostics.suffix(12).enumerated()), id: \.offset) { _, line in
                     Text(line)
                         .font(.system(.caption, design: .monospaced))
                         .foregroundStyle(.secondary)
@@ -171,11 +179,33 @@ struct MirrorScreenView: View {
     }
 
     private var statusPillText: String {
-        viewModel.receiverStatus == .failed ? "Needs Attention" : "Ready"
+        switch viewModel.receiverStatus {
+        case .failed:
+            return "Needs Attention"
+        case .connected:
+            return "Mirroring"
+        case .connecting:
+            return "Connecting"
+        case .waiting:
+            return "Waiting for iPhone"
+        default:
+            return "Ready"
+        }
     }
 
     private var statusPillColor: Color {
-        viewModel.receiverStatus == .failed ? .red : .green
+        switch viewModel.receiverStatus {
+        case .failed:
+            return .red
+        case .connected:
+            return .green
+        case .connecting:
+            return .blue
+        case .waiting:
+            return .orange
+        default:
+            return .secondary
+        }
     }
 
     private func checklistState(for status: ConnectionStatus) -> StatusChecklistItemState {

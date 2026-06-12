@@ -21,6 +21,7 @@ Package.resolved
 # Generated / local docs
 docs/
 iOS/
+ThirdParty/UxPlay/build/
 
 # Misc
 *.swp

@@ -18,22 +18,30 @@
 		3BA6EEE3AC8B5F36901AC50F /* ScreenProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27D3121EE1692F2D34B9740B /* ScreenProvider.swift */; };
 		45F97579D95CA82704459D56 /* StatusToolbarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FAAF687B0D35DD16160A7D0 /* StatusToolbarView.swift */; };
 		5021AF917C46A22682DF7E90 /* PlaceholderHomeScreenView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD59D5E8A42899D220609784 /* PlaceholderHomeScreenView.swift */; };
+		57B8F4988CDBF00694F44636 /* BLEHIDPairingLog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 92281150FDB5B938B875D3E3 /* BLEHIDPairingLog.swift */; };
+		5ACAA5DDB37BA7687C9FB2E5 /* BLEPointerDriver.swift in Sources */ = {isa = PBXBuildFile; fileRef = CAF9720A6B8F10F1156D1B7F /* BLEPointerDriver.swift */; };
 		5C1C47C8DCC61FA9AA1AFD82 /* CoordinateMapper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 077DE34CA6CBEBA0A3546196 /* CoordinateMapper.swift */; };
+		5E2A57763CCD89B936281EBF /* BLEHIDConstants.swift in Sources */ = {isa = PBXBuildFile; fileRef = CBF0AFCA55E149F739C0E34E /* BLEHIDConstants.swift */; };
+		61BD08982AC48161D1A1B847 /* MirrorMouseCaptureView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEF4CCEECAE388731268755A /* MirrorMouseCaptureView.swift */; };
 		61F92B51018F7BAD33FF6D8A /* KeyboardForwardingService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3109F3F9A1B237713C8DCF0B /* KeyboardForwardingService.swift */; };
 		674DACE05C0E9459D1F17EF8 /* Phone2ScreenApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3A48B6441084C78EC8C8D9D /* Phone2ScreenApp.swift */; };
 		68054B9C8F4F347FD76AF193 /* ControlCenterMockupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 145441C1DA0CA93BB99EB757 /* ControlCenterMockupView.swift */; };
 		6D4E3347F2EA00FDC555AF64 /* SettingsPathMockupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 59B1379F647FF723DFE7EF4E /* SettingsPathMockupView.swift */; };
+		80CE1A96DAA0E35E9B5FD61B /* BLEHIDReportMap.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9846EB84AD928CC66B84A5B /* BLEHIDReportMap.swift */; };
 		8847042DF78260C6CFB26B35 /* SetupStep.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37A3F8C809820837FD358468 /* SetupStep.swift */; };
 		9AEDB57155BDCACB53058A50 /* InputMappingService.swift in Sources */ = {isa = PBXBuildFile; fileRef = D41E49E6017A446AB24A8EF7 /* InputMappingService.swift */; };
 		A1A89905F395192B72019753 /* BluetoothHIDService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7FC0500F6B20F33AFC99AE82 /* BluetoothHIDService.swift */; };
+		A345CCADB0B4A1287ED7521D /* BLEHIDPeripheral.swift in Sources */ = {isa = PBXBuildFile; fileRef = 117E289CDB215A63F94513A4 /* BLEHIDPeripheral.swift */; };
 		A8A580B2BA1EAED94C9909BF /* KeyboardEventCaptureView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 58470E7F95A2BEA231A203C3 /* KeyboardEventCaptureView.swift */; };
 		ABF12F77B0C1062EE80FF828 /* DeviceInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = BAAA2B7A242AE8542672F5C1 /* DeviceInfo.swift */; };
 		ACD9E61526E2050D1213B8F2 /* OnboardingViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3CDF7F2799E019437C122C61 /* OnboardingViewModel.swift */; };
 		B0E556491CED2876308C316C /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 844A19DA71EB65A0A5B5C382 /* RootView.swift */; };
 		BF5D426CD7ABDC476CFADECB /* MirrorViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3822D4D5ADD3002B1F89DC93 /* MirrorViewModel.swift */; };
 		C6ED10A8E1D3D3126C46DD95 /* BluetoothKeyboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E28EB89692E241EF2F8889F5 /* BluetoothKeyboardView.swift */; };
+		C78ECEAAF21BC0B5C485E785 /* MirrorScreenCrop.swift in Sources */ = {isa = PBXBuildFile; fileRef = B9A5ECEE998F039DE1E6A9CD /* MirrorScreenCrop.swift */; };
 		C93ED45FDF2236F396BB399E /* AirPlaySetupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5922898347CD52B13ED0FF3B /* AirPlaySetupView.swift */; };
 		CAC774A59B93E138C7509B4F /* MirrorScreenView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0EC918EEE6EBAB08F7A1346D /* MirrorScreenView.swift */; };
+		E1FC15A34F22BE8F9B55A0CF /* BLEHIDAuxiliaryServices.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CF829756AC514624057616C /* BLEHIDAuxiliaryServices.swift */; };
 		EEF75C9245D979E2DD70CC69 /* AssistiveTouchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6482E6794C469DBEF229F7D2 /* AssistiveTouchView.swift */; };
 		F30977374E264A592846DE97 /* SetupStepHeaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF5C05E7682504F2CC4E1520 /* SetupStepHeaderView.swift */; };
 		F4C4932A10173781A5F87BA2 /* PairDeviceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 870D1CEEDD753B865B3CAFF5 /* PairDeviceView.swift */; };
@@ -44,6 +52,7 @@
 		07CA73A6205A4B26165A2FF5 /* AssistiveTouchGuideService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AssistiveTouchGuideService.swift; sourceTree = "<group>"; };
 		0EC918EEE6EBAB08F7A1346D /* MirrorScreenView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MirrorScreenView.swift; sourceTree = "<group>"; };
 		0FAAF687B0D35DD16160A7D0 /* StatusToolbarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusToolbarView.swift; sourceTree = "<group>"; };
+		117E289CDB215A63F94513A4 /* BLEHIDPeripheral.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BLEHIDPeripheral.swift; sourceTree = "<group>"; };
 		145441C1DA0CA93BB99EB757 /* ControlCenterMockupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ControlCenterMockupView.swift; sourceTree = "<group>"; };
 		1A146EB55DF9ADD5C4A7EED7 /* ConnectionStatus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConnectionStatus.swift; sourceTree = "<group>"; };
 		27D3121EE1692F2D34B9740B /* ScreenProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenProvider.swift; sourceTree = "<group>"; };
@@ -64,13 +73,20 @@
 		81748A5140F0E6D7FFA77B83 /* StatusChecklistView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusChecklistView.swift; sourceTree = "<group>"; };
 		844A19DA71EB65A0A5B5C382 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
 		870D1CEEDD753B865B3CAFF5 /* PairDeviceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PairDeviceView.swift; sourceTree = "<group>"; };
+		8CF829756AC514624057616C /* BLEHIDAuxiliaryServices.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BLEHIDAuxiliaryServices.swift; sourceTree = "<group>"; };
+		92281150FDB5B938B875D3E3 /* BLEHIDPairingLog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BLEHIDPairingLog.swift; sourceTree = "<group>"; };
 		A0E475EC4B2F04F9B1FD764F /* SetupFooterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetupFooterView.swift; sourceTree = "<group>"; };
+		B9A5ECEE998F039DE1E6A9CD /* MirrorScreenCrop.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MirrorScreenCrop.swift; sourceTree = "<group>"; };
 		BAAA2B7A242AE8542672F5C1 /* DeviceInfo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceInfo.swift; sourceTree = "<group>"; };
+		BEF4CCEECAE388731268755A /* MirrorMouseCaptureView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MirrorMouseCaptureView.swift; sourceTree = "<group>"; };
+		CAF9720A6B8F10F1156D1B7F /* BLEPointerDriver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BLEPointerDriver.swift; sourceTree = "<group>"; };
+		CBF0AFCA55E149F739C0E34E /* BLEHIDConstants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BLEHIDConstants.swift; sourceTree = "<group>"; };
 		CD59D5E8A42899D220609784 /* PlaceholderHomeScreenView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaceholderHomeScreenView.swift; sourceTree = "<group>"; };
 		D41E49E6017A446AB24A8EF7 /* InputMappingService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InputMappingService.swift; sourceTree = "<group>"; };
 		DF5C05E7682504F2CC4E1520 /* SetupStepHeaderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetupStepHeaderView.swift; sourceTree = "<group>"; };
 		E28EB89692E241EF2F8889F5 /* BluetoothKeyboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BluetoothKeyboardView.swift; sourceTree = "<group>"; };
 		F3A48B6441084C78EC8C8D9D /* Phone2ScreenApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Phone2ScreenApp.swift; sourceTree = "<group>"; };
+		F9846EB84AD928CC66B84A5B /* BLEHIDReportMap.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BLEHIDReportMap.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -80,6 +96,8 @@
 				145441C1DA0CA93BB99EB757 /* ControlCenterMockupView.swift */,
 				35456DC017170E59540D1FDB /* IPhoneFrameView.swift */,
 				58470E7F95A2BEA231A203C3 /* KeyboardEventCaptureView.swift */,
+				BEF4CCEECAE388731268755A /* MirrorMouseCaptureView.swift */,
+				B9A5ECEE998F039DE1E6A9CD /* MirrorScreenCrop.swift */,
 				0EC918EEE6EBAB08F7A1346D /* MirrorScreenView.swift */,
 				CD59D5E8A42899D220609784 /* PlaceholderHomeScreenView.swift */,
 				59B1379F647FF723DFE7EF4E /* SettingsPathMockupView.swift */,
@@ -97,6 +115,20 @@
 				37A3F8C809820837FD358468 /* SetupStep.swift */,
 			);
 			path = Models;
+			sourceTree = "<group>";
+		};
+		64397239D1B912FE8BEC2C76 /* BLE */ = {
+			isa = PBXGroup;
+			children = (
+				8CF829756AC514624057616C /* BLEHIDAuxiliaryServices.swift */,
+				CBF0AFCA55E149F739C0E34E /* BLEHIDConstants.swift */,
+				92281150FDB5B938B875D3E3 /* BLEHIDPairingLog.swift */,
+				117E289CDB215A63F94513A4 /* BLEHIDPeripheral.swift */,
+				F9846EB84AD928CC66B84A5B /* BLEHIDReportMap.swift */,
+				CAF9720A6B8F10F1156D1B7F /* BLEPointerDriver.swift */,
+			);
+			name = BLE;
+			path = Services/BLE;
 			sourceTree = "<group>";
 		};
 		7E7141266BE4A60CC62A1BCF /* Services */ = {
@@ -142,6 +174,7 @@
 			isa = PBXGroup;
 			children = (
 				92C56796A5F2E58E51FBDAAE /* App */,
+				64397239D1B912FE8BEC2C76 /* BLE */,
 				1C8A335C8B845D2D3663C860 /* Mirror */,
 				5131580F36F89B72F8A291EB /* Models */,
 				957679987B100CAE0CC56E52 /* Onboarding */,
@@ -184,6 +217,7 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 71293B227DF7EB009DE8C5C1 /* Build configuration list for PBXNativeTarget "Phone2Screen" */;
 			buildPhases = (
+				5C9D56ECBB26FA5129E5115D /* Build vendored UxPlay receiver core */,
 				8E89174B9E11AE6CC4EF038A /* Sources */,
 			);
 			buildRules = (
@@ -230,6 +264,29 @@
 		};
 /* End PBXProject section */
 
+/* Begin PBXShellScriptBuildPhase section */
+		5C9D56ECBB26FA5129E5115D /* Build vendored UxPlay receiver core */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Build vendored UxPlay receiver core";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/uxplay",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/run_gst_launch.sh",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"$SRCROOT/Scripts/build_uxplay.sh\"\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
 /* Begin PBXSourcesBuildPhase section */
 		8E89174B9E11AE6CC4EF038A /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
@@ -238,6 +295,12 @@
 				C93ED45FDF2236F396BB399E /* AirPlaySetupView.swift in Sources */,
 				08DDD617F72E24A59D614DF9 /* AssistiveTouchGuideService.swift in Sources */,
 				EEF75C9245D979E2DD70CC69 /* AssistiveTouchView.swift in Sources */,
+				E1FC15A34F22BE8F9B55A0CF /* BLEHIDAuxiliaryServices.swift in Sources */,
+				5E2A57763CCD89B936281EBF /* BLEHIDConstants.swift in Sources */,
+				57B8F4988CDBF00694F44636 /* BLEHIDPairingLog.swift in Sources */,
+				A345CCADB0B4A1287ED7521D /* BLEHIDPeripheral.swift in Sources */,
+				80CE1A96DAA0E35E9B5FD61B /* BLEHIDReportMap.swift in Sources */,
+				5ACAA5DDB37BA7687C9FB2E5 /* BLEPointerDriver.swift in Sources */,
 				A1A89905F395192B72019753 /* BluetoothHIDService.swift in Sources */,
 				C6ED10A8E1D3D3126C46DD95 /* BluetoothKeyboardView.swift in Sources */,
 				0A679B1CB86494C90751D1CE /* ConnectionStatus.swift in Sources */,
@@ -248,6 +311,8 @@
 				9AEDB57155BDCACB53058A50 /* InputMappingService.swift in Sources */,
 				A8A580B2BA1EAED94C9909BF /* KeyboardEventCaptureView.swift in Sources */,
 				61F92B51018F7BAD33FF6D8A /* KeyboardForwardingService.swift in Sources */,
+				61BD08982AC48161D1A1B847 /* MirrorMouseCaptureView.swift in Sources */,
+				C78ECEAAF21BC0B5C485E785 /* MirrorScreenCrop.swift in Sources */,
 				CAC774A59B93E138C7509B4F /* MirrorScreenView.swift in Sources */,
 				BF5D426CD7ABDC476CFADECB /* MirrorViewModel.swift in Sources */,
 				ACD9E61526E2050D1213B8F2 /* OnboardingViewModel.swift in Sources */,
@@ -275,13 +340,14 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				CODE_SIGNING_ALLOWED = NO;
-				CODE_SIGNING_REQUIRED = NO;
+				CODE_SIGNING_ALLOWED = YES;
+				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Manual;
 				COMBINE_HIDPI_IMAGES = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = Phone2Screen;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.developer-tools";
+				INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription = "Phone2Screen advertises a Bluetooth mouse so your iPhone can receive pointer input through AssistiveTouch.";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright (c) 2026 Auxera";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -356,13 +422,14 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				CODE_SIGNING_ALLOWED = NO;
-				CODE_SIGNING_REQUIRED = NO;
+				CODE_SIGNING_ALLOWED = YES;
+				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Manual;
 				COMBINE_HIDPI_IMAGES = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = Phone2Screen;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.developer-tools";
+				INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription = "Phone2Screen advertises a Bluetooth mouse so your iPhone can receive pointer input through AssistiveTouch.";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright (c) 2026 Auxera";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",

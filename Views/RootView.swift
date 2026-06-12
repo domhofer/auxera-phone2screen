@@ -1,11 +1,20 @@
 import AppKit
+import Combine
 import Foundation
 import SwiftUI
 
 struct RootView: View {
     @AppStorage("hasCompletedOnboarding") private var hasCompletedOnboarding = false
-    @StateObject private var onboardingViewModel = OnboardingViewModel()
-    @StateObject private var mirrorViewModel = MirrorViewModel()
+    @StateObject private var bluetoothService: BluetoothHIDService
+    @StateObject private var onboardingViewModel: OnboardingViewModel
+    @StateObject private var mirrorViewModel: MirrorViewModel
+
+    init() {
+        let bluetoothService = BluetoothHIDService()
+        _bluetoothService = StateObject(wrappedValue: bluetoothService)
+        _onboardingViewModel = StateObject(wrappedValue: OnboardingViewModel(bluetoothService: bluetoothService))
+        _mirrorViewModel = StateObject(wrappedValue: MirrorViewModel(bluetoothService: bluetoothService))
+    }
 
     var body: some View {
         ZStack {
@@ -20,6 +29,9 @@ struct RootView: View {
             }
         }
         .animation(.easeInOut(duration: 0.2), value: hasCompletedOnboarding)
+        .onReceive(NotificationCenter.default.publisher(for: NSApplication.willTerminateNotification)) { _ in
+            mirrorViewModel.shutdown()
+        }
     }
 
     private var background: some View {
@@ -52,6 +64,7 @@ struct RootView: View {
             PairDeviceView(
                 computerName: onboardingViewModel.localDevice.localizedName,
                 pairingPhase: onboardingViewModel.bluetoothPairingPhase,
+                bluetoothStatusText: onboardingViewModel.bluetoothStatusText,
                 onPrepareBluetooth: {
                     onboardingViewModel.prepareBluetoothTapped()
                 },
@@ -69,6 +82,7 @@ struct RootView: View {
         case .enablePointerControl:
             AssistiveTouchView(
                 onBack: onboardingViewModel.goBack,
+                onMarkComplete: onboardingViewModel.markAssistiveTouchComplete,
                 onContinue: advanceOnboarding
             )
         case .startScreenMirroring:

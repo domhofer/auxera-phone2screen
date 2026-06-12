@@ -8,22 +8,23 @@ No iPhone app is part of the MVP.
 
 - Launches into a guided macOS onboarding flow
 - Walks through pairing, Bluetooth keyboard support, AssistiveTouch setup, and native Screen Mirroring instructions
-- Shows a placeholder mirror screen with an iPhone-shaped frame
-- Advertises a Bonjour AirPlay receiver target and logs incoming connection attempts
-- Captures taps, drags, keyboard events, and scroll events in the UI shell and prints normalized placeholder output to the console
+- Shows an iPhone-shaped mirror screen that receives decoded video from the vendored AirPlay receiver core
+- Launches the vendored UxPlay receiver core so the Mac can appear as a Screen Mirroring target
+- Captures taps, drags, keyboard events, and scroll events in the UI shell and prints normalized input logs to the console
 
 ## Current status
 
-UI shell plus receiver discovery scaffolding.
+UI shell plus vendored receiver-core integration.
 
 Receiver foundation status:
 
-- Advertised service types: `_airplay._tcp` and `_raop._tcp`
-- Listener ports: `7000` and `49152`
-- TXT records: placeholder AirPlay and RAOP records that are logged on startup
-- iPhone listing: not yet verified in this environment
-- When selected: the app currently logs the incoming connection attempt and keeps the mirror frame in placeholder mode
-- Missing: integrated AirPlay receiver core, video decode/render, and production HID transport
+- Vendored receiver core: `ThirdParty/UxPlay`
+- Receiver launch path: `uxplay` is built from source and copied into the app bundle at build time
+- AirPlay discovery: provided by UxPlay using the real Bonjour / mDNS AirPlay service records
+- Video bridge: UxPlay forwards decrypted video over RTP to a local ffmpeg decoder, which feeds the iPhone frame in SwiftUI
+- iPhone listing: not verified on a physical device from this environment
+- When selected: UxPlay should log the incoming AirPlay connection attempt, and the app should render frames once the mirror session starts
+- Still missing: production Bluetooth HID transport and physical-device verification of the full end-to-end flow
 
 ## Receiver research
 
@@ -37,15 +38,15 @@ See [`docs/receiver-research.md`](docs/receiver-research.md) for the integration
 
 ## Planned implementation
 
-- Integrate UxPlay as the AirPlay receiver core
-- Build the BLE HID keyboard/mouse peripheral on macOS
-- Bridge decoded frames into the Phone2Screen iPhone frame
+- Harden the BLE HID keyboard/mouse peripheral on macOS
+- Improve the RTP-to-frame bridge and rotation handling
+- Verify discovery and mirroring on a real iPhone
 - Keep AssistiveTouch as a manual iPhone setup step
 
 ## Final architecture
 
 ```text
-Video: iPhone native Screen Mirroring / AirPlay -> Phone2Screen macOS receiver -> iPhone frame UI
+Video: iPhone native Screen Mirroring / AirPlay -> UxPlay receiver core -> local ffmpeg decode -> Phone2Screen iPhone frame UI
 Input: Mac input events -> Bluetooth HID -> iPhone AssistiveTouch
 ```
 
