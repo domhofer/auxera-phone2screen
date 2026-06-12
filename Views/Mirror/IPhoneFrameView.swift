@@ -9,9 +9,12 @@ struct IPhoneFrameView: View {
     let onDragStart: (CGPoint, CGRect) -> Void
     let onDragUpdate: (CGPoint, CGPoint, CGRect) -> Void
     let onDragEnd: (CGPoint, CGPoint, CGRect) -> Void
+    let onMouseDelta: (CGFloat, CGFloat, CGRect) -> Void
 
     @State private var dragStart: CGPoint?
     @State private var didDrag = false
+
+    private let bezelWidth: CGFloat = 4
 
     init(
         latestFrame: CGImage? = nil,
@@ -19,7 +22,8 @@ struct IPhoneFrameView: View {
         onTap: @escaping (CGPoint, CGRect) -> Void = { _, _ in },
         onDragStart: @escaping (CGPoint, CGRect) -> Void = { _, _ in },
         onDragUpdate: @escaping (CGPoint, CGPoint, CGRect) -> Void = { _, _, _ in },
-        onDragEnd: @escaping (CGPoint, CGPoint, CGRect) -> Void = { _, _, _ in }
+        onDragEnd: @escaping (CGPoint, CGPoint, CGRect) -> Void = { _, _, _ in },
+        onMouseDelta: @escaping (CGFloat, CGFloat, CGRect) -> Void = { _, _, _ in }
     ) {
         self.latestFrame = latestFrame
         self.placeholderCaption = placeholderCaption
@@ -27,37 +31,32 @@ struct IPhoneFrameView: View {
         self.onDragStart = onDragStart
         self.onDragUpdate = onDragUpdate
         self.onDragEnd = onDragEnd
+        self.onMouseDelta = onMouseDelta
     }
 
     var body: some View {
         GeometryReader { geometry in
-            let frame = CGRect(origin: .zero, size: geometry.size)
+            let outerSize = geometry.size
+            let screenRect = CGRect(
+                x: bezelWidth,
+                y: bezelWidth,
+                width: max(outerSize.width - bezelWidth * 2, 0),
+                height: max(outerSize.height - bezelWidth * 2, 0)
+            )
+            let cornerRadius = MirrorScreenCrop.cornerRadius(forWidth: screenRect.width)
 
             ZStack {
-                RoundedRectangle(cornerRadius: 56, style: .continuous)
+                RoundedRectangle(cornerRadius: cornerRadius + bezelWidth, style: .continuous)
                     .fill(Color.black)
                     .shadow(color: .black.opacity(0.22), radius: 24, x: 0, y: 18)
 
-                RoundedRectangle(cornerRadius: 46, style: .continuous)
-                    .fill(Color(nsColor: .windowBackgroundColor))
+                screenContent(in: screenRect, cornerRadius: cornerRadius)
                     .overlay {
-                        Group {
-                            if let latestFrame {
-                                Image(decorative: latestFrame, scale: 1.0, orientation: .up)
-                                    .resizable()
-                                    .interpolation(.high)
-                                    .scaledToFill()
-                                    .clipped()
-                            } else {
-                                PlaceholderHomeScreenView()
-                            }
+                        MirrorMouseCaptureView { deltaX, deltaY in
+                            onMouseDelta(deltaX, deltaY, screenRect)
                         }
-                        .clipShape(RoundedRectangle(cornerRadius: 46, style: .continuous))
-                    }
-                    .padding(10)
-                    .overlay(alignment: .top) {
-                        DynamicIslandView()
-                            .offset(y: 17)
+                        .frame(width: screenRect.width, height: screenRect.height)
+                        .position(x: screenRect.midX, y: screenRect.midY)
                     }
                     .overlay(alignment: .bottom) {
                         if latestFrame == nil, let placeholderCaption {
@@ -66,7 +65,7 @@ struct IPhoneFrameView: View {
                         }
                     }
             }
-            .contentShape(RoundedRectangle(cornerRadius: 56, style: .continuous))
+            .contentShape(RoundedRectangle(cornerRadius: cornerRadius + bezelWidth, style: .continuous))
             .gesture(
                 DragGesture(minimumDistance: 0, coordinateSpace: .local)
                     .onChanged { value in
@@ -81,9 +80,9 @@ struct IPhoneFrameView: View {
                         if movement > 2 {
                             if !didDrag {
                                 didDrag = true
-                                onDragStart(start, frame)
+                                onDragStart(start, screenRect)
                             }
-                            onDragUpdate(start, value.location, frame)
+                            onDragUpdate(start, value.location, screenRect)
                         }
                     }
                     .onEnded { value in
@@ -94,17 +93,34 @@ struct IPhoneFrameView: View {
 
                         if didDrag {
                             if let start = dragStart {
-                                onDragEnd(start, value.location, frame)
+                                onDragEnd(start, value.location, screenRect)
                             }
                             return
                         }
 
-                        onTap(value.location, frame)
+                        onTap(value.location, screenRect)
                     }
             )
         }
-        .aspectRatio(393.0 / 852.0, contentMode: .fit)
+        .aspectRatio(MirrorScreenCrop.contentAspectRatio, contentMode: .fit)
         .frame(maxHeight: 660)
+    }
+
+    @ViewBuilder
+    private func screenContent(in screenRect: CGRect, cornerRadius: CGFloat) -> some View {
+        Group {
+            if let latestFrame {
+                Image(decorative: MirrorScreenCrop.apply(to: latestFrame), scale: 1.0, orientation: .up)
+                    .resizable()
+                    .interpolation(.medium)
+                    .scaledToFill()
+            } else {
+                PlaceholderHomeScreenView()
+            }
+        }
+        .frame(width: screenRect.width, height: screenRect.height)
+        .clipShape(RoundedRectangle(cornerRadius: cornerRadius, style: .continuous))
+        .position(x: screenRect.midX, y: screenRect.midY)
     }
 
     private func placeholderBanner(text: String) -> some View {
@@ -124,25 +140,5 @@ struct IPhoneFrameView: View {
                 .fill(Color.black.opacity(0.55))
         )
         .shadow(color: .black.opacity(0.22), radius: 10, x: 0, y: 4)
-    }
-}
-
-private struct DynamicIslandView: View {
-    var body: some View {
-        RoundedRectangle(cornerRadius: 22, style: .continuous)
-            .fill(Color.black)
-            .frame(width: 126, height: 34)
-            .overlay(alignment: .leading) {
-                HStack(spacing: 6) {
-                    Circle()
-                        .fill(Color.white.opacity(0.18))
-                        .frame(width: 8, height: 8)
-                    Circle()
-                        .fill(Color.white.opacity(0.10))
-                        .frame(width: 8, height: 8)
-                }
-                .padding(.leading, 18)
-            }
-            .shadow(color: .black.opacity(0.25), radius: 10, x: 0, y: 4)
     }
 }

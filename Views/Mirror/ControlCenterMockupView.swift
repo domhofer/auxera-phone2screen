@@ -31,7 +31,7 @@ struct ControlCenterMockupView: View {
             VStack(alignment: .leading, spacing: 4) {
                 Text("Control Center")
                     .font(.headline)
-                Text("Use Screen Mirroring to pick the Phone2Screen receiver.")
+                Text("Use Screen Mirroring to pick \(targetName).")
                     .font(.callout)
                     .foregroundStyle(.secondary)
             }

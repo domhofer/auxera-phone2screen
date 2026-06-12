@@ -1,3 +1,4 @@
+import AppKit
 import Foundation
 
 @MainActor
@@ -11,7 +12,7 @@ final class AirPlayInstructionService: ScreenProvider {
     private(set) var status: ConnectionStatus = .waiting
 
     func openAirPlayInstructions() {
-        // TODO: Replace this placeholder with a richer help surface or native instructions panel.
-        print("TODO: Open native Screen Mirroring instructions.")
+        let url = URL(string: "https://github.com/auxera-ai/auxera-phone2screen/blob/main/docs/receiver-research.md")!
+        NSWorkspace.shared.open(url)
     }
 }

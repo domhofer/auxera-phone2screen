@@ -3,6 +3,7 @@ import SwiftUI
 
 struct AssistiveTouchView: View {
     let onBack: () -> Void
+    let onMarkComplete: () -> Void
     let onContinue: () -> Void
 
     var body: some View {
@@ -10,7 +11,7 @@ struct AssistiveTouchView: View {
             stepIndex: 4,
             stepCount: 5,
             title: "Enable Pointer Control",
-            subtitle: "Required for mouse and trackpad control.",
+            subtitle: "AssistiveTouch turns the Mac BLE mouse into iPhone touch input.",
             isHeroTitle: false,
             showsBack: true,
             backTitle: "Back",
@@ -21,9 +22,27 @@ struct AssistiveTouchView: View {
             VStack(alignment: .leading, spacing: 20) {
                 SettingsPathMockupView()
 
-                Text("Required for mouse and trackpad control.")
-                    .font(.callout.weight(.semibold))
-                    .foregroundStyle(.secondary)
+                VStack(alignment: .leading, spacing: 8) {
+                    Text("On your iPhone")
+                        .font(.callout.weight(.semibold))
+
+                    Text("Settings → Accessibility → Touch → AssistiveTouch → On")
+                        .font(.callout)
+                        .foregroundStyle(.secondary)
+
+                    Text("Then: AssistiveTouch → Geräte → Bluetooth-Geräte → P2Screen")
+                        .font(.callout)
+                        .foregroundStyle(.secondary)
+
+                    Text("A grey pointer must appear on the iPhone before mirror taps work.")
+                        .font(.callout)
+                        .foregroundStyle(.secondary)
+                }
+
+                Button("I've enabled AssistiveTouch") {
+                    onMarkComplete()
+                }
+                .buttonStyle(.borderedProminent)
             }
         }
     }

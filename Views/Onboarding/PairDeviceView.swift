@@ -4,6 +4,7 @@ import SwiftUI
 struct PairDeviceView: View {
     let computerName: String
     let pairingPhase: BluetoothPairingPhase
+    let bluetoothStatusText: String
     let onPrepareBluetooth: () -> Void
     let onBack: () -> Void
     let onContinue: () -> Void
@@ -12,8 +13,8 @@ struct PairDeviceView: View {
         SetupWizardView(
             stepIndex: 2,
             stepCount: 5,
-            title: "Pair your iPhone",
-            subtitle: "Connect your iPhone to this Mac using Bluetooth.",
+            title: "Pair Phone2Screen on iPhone",
+            subtitle: "There is no iPhone app. The Mac advertises a Bluetooth mouse named P2Screen (Phone2Screen).",
             isHeroTitle: false,
             showsBack: true,
             backTitle: "Back",
@@ -24,7 +25,29 @@ struct PairDeviceView: View {
             VStack(alignment: .leading, spacing: 24) {
                 connectionIllustration
 
+                VStack(alignment: .leading, spacing: 8) {
+                    Text("On your iPhone")
+                        .font(.callout.weight(.semibold))
+
+                    Text("Settings → Bluetooth → tap P2Screen under Other Devices")
+                        .font(.callout)
+                        .foregroundStyle(.secondary)
+
+                    Text("If pairing times out: tap (i) next to P2Screen → Forget This Device, quit and reopen Phone2Screen on the Mac, then try again.")
+                        .font(.callout)
+                        .foregroundStyle(.secondary)
+
+                    Text("Do not pair from the Mac's Bluetooth settings, and do not look for \(computerName) on the iPhone.")
+                        .font(.callout)
+                        .foregroundStyle(.secondary)
+                }
+
                 StatusChecklistView(items: statusItems)
+
+                Text(bluetoothStatusText)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .frame(maxWidth: .infinity, alignment: .leading)
 
                 HStack {
                     Button("Prepare Bluetooth") {
@@ -36,13 +59,16 @@ struct PairDeviceView: View {
                 }
             }
         }
+        .onAppear {
+            onPrepareBluetooth()
+        }
     }
 
     private var statusItems: [StatusChecklistItem] {
         BluetoothPairingPhase.allCases.map { phase in
             StatusChecklistItem(
                 title: phase.title,
-                detail: phase == .waitingForIPhone ? "Open Bluetooth Settings on iPhone" : nil,
+                detail: phase == .waitingForIPhone ? "Open Bluetooth on iPhone" : nil,
                 state: state(for: phase)
             )
         }
@@ -78,18 +104,18 @@ struct PairDeviceView: View {
                 HStack(spacing: 18) {
                     deviceCard(
                         title: "Mac",
-                        subtitle: computerName,
+                        subtitle: "Advertises Phone2Screen",
                         systemImage: "laptopcomputer",
                         colors: [.blue, .teal]
                     )
 
-                    Image(systemName: "arrow.right")
-                        .font(.system(size: 24, weight: .semibold))
+                    Image(systemName: "antenna.radiowaves.left.and.right")
+                        .font(.system(size: 22, weight: .semibold))
                         .foregroundStyle(Color.accentColor)
 
                     deviceCard(
                         title: "iPhone",
-                        subtitle: "Bluetooth Pairing",
+                        subtitle: "Settings → Bluetooth",
                         systemImage: "iphone.gen1",
                         colors: [.gray, .black]
                     )
